@@ -1,0 +1,12 @@
+# GPU embedding stack (Windows + NVIDIA, CUDA 13-capable driver).
+# Replaces the CPU onnxruntime that fastembed pulls in via requirements.txt.
+#
+# PyPI onnxruntime-gpu >= 1.27 is built against CUDA 13.0 (older CUDA-12
+# builds only exist up to 1.26.0 and need a CUDA 12.8+ runtime - a torch
+# cu121 install's DLLs are too old for them). The [cuda,cudnn] extras pull
+# the CUDA 13 + cuDNN 9 runtime DLLs as nvidia-* pip wheels, so no CUDA
+# toolkit install is required. js_retrieval.embeddings calls
+# onnxruntime.preload_dlls() before creating a session.
+#
+# Verify with: .venv/Scripts/python tools/gpu_probe.py
+onnxruntime-gpu[cuda,cudnn]==1.32.0

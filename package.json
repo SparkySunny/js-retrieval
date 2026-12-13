@@ -1,0 +1,10 @@
+{
+  "name": "js-retrieval-ast-extractor",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AST extraction engine for the local JS retrieval index",
+  "dependencies": {
+    "@babel/parser": "^7.28.5",
+    "acorn": "^8.17.0"
+  }
+}

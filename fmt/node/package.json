@@ -1,0 +1,10 @@
+{
+  "name": "js-format-worker",
+  "private": true,
+  "version": "0.1.0",
+  "description": "prettier format + AST equivalence worker for the formatting pipeline",
+  "dependencies": {
+    "@babel/parser": "^7.29.17",
+    "prettier": "^3.3.3"
+  }
+}

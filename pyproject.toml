@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "js-retrieval"
+version = "0.2.0"
+description = "AST-backed hybrid retrieval index for JS/TS bundles (pentest asset analysis)"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp==2.3.0",
+    "fastembed==0.9.1",
+]
+
+[project.optional-dependencies]
+# GPU embedding stack; see requirements-gpu.txt for the full rationale.
+gpu = ["onnxruntime-gpu[cuda,cudnn]==1.32.0"]
+
+[project.scripts]
+js-retrieval = "js_retrieval.cli:main"
+
+[tool.setuptools]
+packages = ["js_retrieval"]
